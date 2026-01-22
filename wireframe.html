@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Театр | Современный вайрфрейм</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Базовые стили и переменные */
+        :root {
+            --white: #ffffff;
+            --black: #000000;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --container-width: 1360px;
+            --grid-gap: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background-color: var(--white);
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Логотип из вертикальных линий */
+        .logo {
+            display: flex;
+            width: 40px;
+            height: 40px;
+            gap: 2px;
+            align-items: flex-end;
+        }
+
+        .logo-line {
+            width: 3px;
+            background-color: var(--black);
+            border-radius: 1px;
+        }
+
+        .logo-line:nth-child(1) { height: 70%; }
+        .logo-line:nth-child(2) { height: 90%; }
+        .logo-line:nth-child(3) { height: 40%; }
+        .logo-line:nth-child(4) { height: 100%; }
+        .logo-line:nth-child(5) { height: 60%; }
+        .logo-line:nth-child(6) { height: 80%; }
+
+        /* Навигация */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gray-700);
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--black);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: var(--white);
+            border: 1px solid var(--black);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gray-800);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--black);
+            border: 1px solid var(--gray-300);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        /* Бегущая строка */
+        .ticker {
+            background-color: var(--gray-100);
+            padding: 12px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        .ticker-content span {
+            margin: 0 40px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Главный слайдер */
+        .hero-slider {
+            width: 100%;
+            height: 80vh;
+            min-height: 600px;
+            background-color: var(--gray-100);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .slide h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--black);
+            max-width: 800px;
+        }
+
+        .slide p {
+            font-size: 20px;
+            color: var(--gray-700);
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .slide-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        .slide-img {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .section-link {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .section-link:hover {
+            color: var(--black);
+            text-decoration: underline;
+        }
+
+        /* Блок с ближайшими спектаклями */
+        .performances-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--grid-gap);
+        }
+
+        .performance-card {
+            background-color: var(--gray-50);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .performance-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .performance-content {
+            padding: 24px;
+        }
+
+        .performance-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            background-color: var(--gray-200);
+            color: var(--gray-700);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .performance-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--black);
+        }
+
+        .performance-desc {
+            color: var(--gray-600);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .performance-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Блок "О театре" */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--black);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Блок "Заказчикам" */
+        .clients-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .clients-info h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--black);
+        }
+
+        .clients-info p {
+            margin-bottom: 20px;
+            color: var(--gray-700);
+        }
+
+        .clients-features {
+            margin-top: 30px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .feature i {
+            color: var(--gray-600);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+
+        .clients-form {
+            background-color: var(--gray-50);
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gray-600);
+        }
+
+        .form-btns {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        /* Горизонтальные скролл-блоки */
+        .scroll-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-wrapper {
+            display: flex;
+            gap: var(--grid-gap);
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .scroll-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .scroll-btn:hover {
+            background-color: var(--gray-100);
+        }
+
+        .scroll-btn.left {
+            left: -20px;
+        }
+
+        .scroll-btn.right {
+            right: -20px;
+        }
+
+        /* Блок "Спектакли" */
+        .play-card {
+            flex: 0 0 calc(33.333% - 11px);
+            min-width: 300px;
+            background-color: var(--gray-50);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .play-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .play-content {
+            padding: 24px;
+        }
+
+        .play-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--black);
+        }
+
+        .play-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Блок "Команда" */
+        .team-card {
+            flex: 0 0 calc(33.333% - 11px);
+            min-width: 300px;
+        }
+
+        .team-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .team-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--black);
+        }
+
+        .team-position {
+            color: var(--gray-600);
+            font-size: 15px;
+        }
+
+        /* Блок "Мерч" */
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--grid-gap);
+        }
+
+        .merch-card {
+            background-color: var(--gray-50);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .merch-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .merch-content {
+            padding: 20px;
+        }
+
+        .merch-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--black);
+        }
+
+        .merch-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 16px;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--gray-300);
+            padding: 60px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-newsletter h3 {
+            color: var(--white);
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-bottom: 24px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-700);
+            background-color: transparent;
+            color: var(--white);
+            border-radius: 8px 0 0 8px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--white);
+            color: var(--black);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 0 8px 8px 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .footer-nav h4 {
+            color: var(--white);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav ul {
+            list-style: none;
+        }
+
+        .footer-nav li {
+            margin-bottom: 12px;
+        }
+
+        .footer-nav a {
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-nav a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--gray-800);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--gray-400);
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .about-content, .clients-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .slide h1 {
+                font-size: 48px;
+            }
+            
+            .slide-btns, .form-btns {
+                flex-direction: column;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 30px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <!-- Логотип из вертикальных линий -->
+                <div class="logo">
+                    <div class="logo-line"></div>
+                    <div class="logo-line"></div>
+                    <div class="logo-line"></div>
+                    <div class="logo-line"></div>
+                    <div class="logo-line"></div>
+                    <div class="logo-line"></div>
+                </div>
+                
+                <!-- Навигация -->
+                <nav>
+                    <ul>
+                        <li><a href="#">Афиша</a></li>
+                        <li><a href="#">Спектакли</a></li>
+                        <li><a href="#">О театре</a></li>
+                        <li><a href="#">Команда</a></li>
+                        <li><a href="#">Мерч</a></li>
+                        <li><a href="#">Заказчикам</a></li>
+                        <li><a href="#">Новости</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Кнопка купить билет -->
+                <a href="#" class="btn btn-primary">Купить билет</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Бегущая строка -->
+    <div class="ticker">
+        <div class="ticker-content">
+            <span>• Премьера 25 октября: "Гамлет" в современной интерпретации • Билеты уже в продаже •</span>
+            <span>• Специальные условия для корпоративных клиентов •</span>
+            <span>• Новая коллекция мерча уже в магазине •</span>
+            <span>• Премьера 25 октября: "Гамлет" в современной интерпретации • Билеты уже в продаже •</span>
+            <span>• Специальные условия для корпоративных клиентов •</span>
+            <span>• Новая коллекция мерча уже в магазине •</span>
+        </div>
+    </div>
+
+    <!-- Главный слайдер -->
+    <section class="hero-slider">
+        <div class="slide active">
+            <div class="slide-content">
+                <h1>Современный театр<br>в историческом пространстве</h1>
+                <p>Новаторские постановки, экспериментальные формы, классика в современном прочтении. Откройте для себя театр заново.</p>
+                <div class="slide-btns">
+                    <a href="#" class="btn btn-primary">Купить билет</a>
+                    <a href="#" class="btn btn-secondary">Подробнее</a>
+                </div>
+            </div>
+            <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Театр" class="slide-img">
+        </div>
+    </section>
+
+    <!-- Ближайшие спектакли -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ближайшие спектакли</h2>
+                <a href="#" class="section-link">Вся афиша →</a>
+            </div>
+            
+            <div class="performances-slider">
+                <!-- Карточка спектакля 1 -->
+                <div class="performance-card">
+                    <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Гамлет" class="performance-img">
+                    <div class="performance-content">
+                        <div class="performance-tags">
+                            <span class="tag">16+</span>
+                            <span class="tag">Драма</span>
+                            <span class="tag">3 часа</span>
+                        </div>
+                        <h3 class="performance-name">Гамлет. Версия</h3>
+                        <p class="performance-desc">Классическая трагедия в современном прочтении. Режиссерский дебют Алексея Иванова.</p>
+                        <div class="performance-btns">
+                            <a href="#" class="btn btn-secondary btn-small">Подробнее</a>
+                            <a href="#" class="btn btn-primary btn-small">Купить билет</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка спектакля 2 -->
+                <div class="performance-card">
+                    <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Чайка" class="performance-img">
+                    <div class="performance-content">
+                        <div class="performance-tags">
+                            <span class="tag">12+</span>
+                            <span class="tag">Комедия</span>
+                            <span class="tag">2.5 часа</span>
+                        </div>
+                        <h3 class="performance-name">Чайка. Контекст</h3>
+                        <p class="performance-desc">Знаменитая пьеса Чехова, действие которой перенесено в современный арт-кластер.</p>
+                        <div class="performance-btns">
+                            <a href="#" class="btn btn-secondary btn-small">Подробнее</a>
+                            <a href="#" class="btn btn-primary btn-small">Купить билет</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка спектакля 3 -->
+                <div class="performance-card">
+                    <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Мастер и Маргарита" class="performance-img">
+                    <div class="performance-content">
+                        <div class="performance-tags">
+                            <span class="tag">18+</span>
+                            <span class="tag">Фэнтези</span>
+                            <span class="tag">3.5 часа</span>
+                        </div>
+                        <h3 class="performance-name">Мастер и Маргарита</h3>
+                        <p class="performance-desc">Масштабная постановка бессмертного романа Булгакова с использованием мультимедиа.</p>
+                        <div class="performance-btns">
+                            <a href="#" class="btn btn-secondary btn-small">Подробнее</a>
+                            <a href="#" class="btn btn-primary btn-small">Купить билет</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О театре -->
+    <section style="background-color: var(--gray-50);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">О театре</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>История создания</h3>
+                    <p>Театр был основан в 2015 году группой выпускников ГИТИСа и Щукинского училища, которые стремились создать пространство для экспериментального театра, свободного от традиционных ограничений.</p>
+                    <p>За семь лет существования мы представили более 30 премьер, приняли участие в международных фестивалях и сформировали уникальную труппу, которая продолжает исследовать новые формы театрального искусства.</p>
+                    <p>Наша миссия — создавать театр, который говорит со зрителем на современном языке, затрагивает актуальные темы и открыт для диалога с аудиторией любого возраста.</p>
+                </div>
+                <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="История театра" class="about-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Заказчикам -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Заказчикам</h2>
+                <a href="#" class="section-link">Все условия сотрудничества →</a>
+            </div>
+            
+            <div class="clients-container">
+                <div class="clients-info">
+                    <h3>Условия сотрудничества</h3>
+                    <p>Мы предлагаем полный цикл организации мероприятий: от разработки концепции до реализации на вашей или нашей площадке.</p>
+                    
+                    <div class="clients-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Корпоративные мероприятия</strong>
+                                <p>Специальные показы, тимбилдинги, праздники компании</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Частные события</strong>
+                                <p>Эксклюзивные постановки для дней рождений, свадеб, юбилеев</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Образовательные программы</strong>
+                                <p>Мастер-классы, лекции, интенсивы для школ и вузов</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="clients-form">
+                    <h3 style="margin-bottom: 24px;">Отправить заявку</h3>
+                    <form id="client-form">
+                        <div class="form-group">
+                            <label for="name">Имя</label>
+                            <input type="text" id="name" class="form-control" placeholder="Ваше имя">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Компания</label>
+                            <input type="text" id="company" class="form-control" placeholder="Название компании">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" class="form-control" rows="3" placeholder="Опишите вашу задачу"></textarea>
+                        </div>
+                        <div class="form-btns">
+                            <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                            <a href="#" class="btn btn-secondary">Скачать тех. райдер</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Спектакли с горизонтальным скроллом -->
+    <section style="background-color: var(--gray-50);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Спектакли</h2>
+                <a href="#" class="section-link">Все спектакли →</a>
+            </div>
+            
+            <div class="scroll-container">
+                <div class="scroll-wrapper" id="plays-scroll">
+                    <!-- Карточка спектакля 1 -->
+                    <div class="play-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Вишневый сад" class="play-img">
+                        <div class="play-content">
+                            <div class="performance-tags">
+                                <span class="tag">12+</span>
+                                <span class="tag">Драма</span>
+                            </div>
+                            <h3 class="play-name">Вишневый сад. Элегия</h3>
+                            <div class="play-btns">
+                                <a href="#" class="btn btn-secondary btn-small">Подробнее</a>
+                                <a href="#" class="btn btn-primary btn-small">Купить билет</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Карточка спектакля 2 -->
+                    <div class="play-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Ревизор" class="play-img">
+                        <div class="play-content">
+                            <div class="performance-tags">
+                                <span class="tag">14+</span>
+                                <span class="tag">Комедия</span>
+                            </div>
+                            <h3 class="play-name">Ревизор. Смех сквозь слезы</h3>
+                            <div class="play-btns">
+                                <a href="#" class="btn btn-secondary btn-small">Подробнее</a>
+                                <a href="#" class="btn btn-primary btn-small">Купить билет</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Карточка спектакля 3 -->
+                    <div class="play-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="На дне" class="play-img">
+                        <div class="play-content">
+                            <div class="performance-tags">
+                                <span class="tag">16+</span>
+                                <span class="tag">Драма</span>
+                            </div>
+                            <h3 class="play-name">На дне. Документальная версия</h3>
+                            <div class="play-btns">
+                                <a href="#" class="btn btn-secondary btn-small">Подробнее</a>
+                                <a href="#" class="btn btn-primary btn-small">Купить билет</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Дополнительные карточки для скролла -->
+                    <div class="play-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Три сестры" class="play-img">
+                        <div class="play-content">
+                            <div class="performance-tags">
+                                <span class="tag">12+</span>
+                                <span class="tag">Драма</span>
+                            </div>
+                            <h3 class="play-name">Три сестры. В ожидании</h3>
+                            <div class="play-btns">
+                                <a href="#" class="btn btn-secondary btn-small">Подробнее</a>
+                                <a href="#" class="btn btn-primary btn-small">Купить билет</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Кнопки скролла -->
+                <div class="scroll-btn left" onclick="scrollPlays(-300)">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="scroll-btn right" onclick="scrollPlays(300)">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Команда -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Команда</h2>
+                <a href="#" class="section-link">Вся команда →</a>
+            </div>
+            
+            <div class="scroll-container">
+                <div class="scroll-wrapper" id="team-scroll">
+                    <!-- Участник команды 1 -->
+                    <div class="team-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Алексей Иванов" class="team-img">
+                        <h3 class="team-name">Алексей Иванов</h3>
+                        <p class="team-position">Художественный руководитель, режиссер</p>
+                    </div>
+                    
+                    <!-- Участник команды 2 -->
+                    <div class="team-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Мария Петрова" class="team-img">
+                        <h3 class="team-name">Мария Петрова</h3>
+                        <p class="team-position">Главный режиссер</p>
+                    </div>
+                    
+                    <!-- Участник команды 3 -->
+                    <div class="team-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Дмитрий Сидоров" class="team-img">
+                        <h3 class="team-name">Дмитрий Сидоров</h3>
+                        <p class="team-position">Художник-постановщик</p>
+                    </div>
+                    
+                    <!-- Дополнительные участники для скролла -->
+                    <div class="team-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Ольга Кузнецова" class="team-img">
+                        <h3 class="team-name">Ольга Кузнецова</h3>
+                        <p class="team-position">Продюсер</p>
+                    </div>
+                    
+                    <div class="team-card">
+                        <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Иван Федоров" class="team-img">
+                        <h3 class="team-name">Иван Федоров</h3>
+                        <p class="team-position">Композитор</p>
+                    </div>
+                </div>
+                
+                <!-- Кнопки скролла -->
+                <div class="scroll-btn left" onclick="scrollTeam(-300)">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="scroll-btn right" onclick="scrollTeam(300)">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мерч -->
+    <section style="background-color: var(--gray-50);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Мерч</h2>
+                <a href="#" class="section-link">Весь магазин →</a>
+            </div>
+            
+            <div class="merch-grid">
+                <!-- Товар 1 -->
+                <div class="merch-card">
+                    <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Футболка Театр" class="merch-img">
+                    <div class="merch-content">
+                        <h3 class="merch-name">Футболка "Театр"</h3>
+                        <p class="merch-price">2 500 ₽</p>
+                        <a href="#" class="btn btn-primary btn-small" style="width: 100%;">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Товар 2 -->
+                <div class="merch-card">
+                    <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Толстовка с логотипом" class="merch-img">
+                    <div class="merch-content">
+                        <h3 class="merch-name">Толстовка с логотипом</h3>
+                        <p class="merch-price">4 900 ₽</p>
+                        <a href="#" class="btn btn-primary btn-small" style="width: 100%;">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Товар 3 -->
+                <div class="merch-card">
+                    <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Эко-сумка" class="merch-img">
+                    <div class="merch-content">
+                        <h3 class="merch-name">Эко-сумка "Театр"</h3>
+                        <p class="merch-price">1 800 ₽</p>
+                        <a href="#" class="btn btn-primary btn-small" style="width: 100%;">Купить</a>
+                    </div>
+                </div>
+                
+                <!-- Товар 4 -->
+                <div class="merch-card">
+                    <img src="https://era74.ru/media/catalog/2019/08/06/no-photo_94BoRIW.png" alt="Кепка" class="merch-img">
+                    <div class="merch-content">
+                        <h3 class="merch-name">Кепка с вышивкой</h3>
+                        <p class="merch-price">2 200 ₽</p>
+                        <a href="#" class="btn btn-primary btn-small" style="width: 100%;">Купить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Подписка на новости -->
+                <div class="footer-newsletter">
+                    <h3>Подписаться на новости</h3>
+                    <p style="color: var(--gray-400); margin-bottom: 20px;">Узнавайте первым о премьерах и специальных событиях</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Ваш email">
+                        <button type="submit">Подписаться</button>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Навигация -->
+                <div class="footer-nav">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#">Афиша</a></li>
+                        <li><a href="#">Спектакли</a></li>
+                        <li><a href="#">О театре</a></li>
+                        <li><a href="#">Команда</a></li>
+                        <li><a href="#">Мерч</a></li>
+                        <li><a href="#">Заказчикам</a></li>
+                        <li><a href="#">Новости</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Контакты -->
+                <div class="footer-nav">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="#">Москва, ул. Театральная, 1</a></li>
+                        <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                        <li><a href="mailto:info@theatre.ru">info@theatre.ru</a></li>
+                        <li><a href="#">Как добраться</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Нижняя часть футера -->
+            <div class="footer-bottom">
+                <div>
+                    <p style="color: var(--gray-500); font-size: 14px;">© 2023 Театр. Все права защищены.</p>
+                </div>
+                <div class="footer-btns">
+                    <a href="#" class="btn btn-primary">Купить билет</a>
+                    <a href="#" class="btn btn-secondary" style="color: var(--white); border-color: var(--gray-600);">Заказать шоу</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функции для горизонтального скролла
+        function scrollPlays(amount) {
+            const container = document.getElementById('plays-scroll');
+            container.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+        
+        function scrollTeam(amount) {
+            const container = document.getElementById('team-scroll');
+            container.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+        
+        // Обработка формы
+        document.getElementById('client-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Заявка отправлена! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+        
+        // Простая реализация слайдера
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+        
+        // Автопереключение слайдов (комментируем, так как у нас один слайд)
+        // setInterval(() => {
+        //     currentSlide = (currentSlide + 1) % slides.length;
+        //     showSlide(currentSlide);
+        // }, 5000);
+        
+        // Показываем первый слайд
+        showSlide(0);
+    </script>
+</body>
+</html>
